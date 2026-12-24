@@ -4,7 +4,7 @@
 
 English | [简体中文](https://github.com/Kronos-orm/kronos-example-vertx/blob/main/README-zh_CN.md)
 
-This is a sample project based on Vert.x + Kronos ORM 0.4.0 + JDK 17 + Gradle + Kotlin 2.4.21.
+This is a sample project based on Vert.x + Kronos ORM 0.5.0 + JDK 17 + Gradle + Kotlin 2.5.0.
 
 If you would like to learn more about Kronos, please visit [Kronos](https://www.kotlinorm.com/).
 
@@ -14,8 +14,8 @@ If you would like to learn more about Kronos, please visit [Kronos](https://www.
 
 ```kts
 dependencies {
-  implementation("com.kotlinorm:kronos-core:0.4.0")
-  implementation("com.kotlinorm:kronos-jdbc-wrapper:0.4.0")
+  implementation("com.kotlinorm:kronos-core:0.5.0")
+  implementation("com.kotlinorm:kronos-jdbc-wrapper:0.5.0")
 }
 ```
 
@@ -23,7 +23,7 @@ dependencies {
 
 ```kts
 plugins {
-  id("com.kotlinorm.kronos-gradle-plugin") version "0.4.0"
+  id("com.kotlinorm.kronos-gradle-plugin") version "0.5.0"
 }
 ```
 
@@ -34,7 +34,7 @@ You can also replace it with another wrapper or customize the wrapper.
 
 ```kotlin
 import com.kotlinorm.Kronos
-import com.kotlinorm.beans.config.LineHumpNamingStrategy
+import com.kotlinorm.beans.config.Naming
 import com.kotlinorm.wrappers.KronosJdbcWrapper
 
 class MainVerticle : AbstractVerticle() {
@@ -47,8 +47,8 @@ class MainVerticle : AbstractVerticle() {
   override fun start(startPromise: Promise<Void>) {
     Kronos.apply {
       dataSource = { KronosJdbcWrapper(ds) }
-      fieldNamingStrategy = LineHumpNamingStrategy()
-      tableNamingStrategy = LineHumpNamingStrategy()
+      naming.column = Naming.LINE_HUMP
+      naming.table = Naming.LINE_HUMP
     }
     vertx
       .createHttpServer()

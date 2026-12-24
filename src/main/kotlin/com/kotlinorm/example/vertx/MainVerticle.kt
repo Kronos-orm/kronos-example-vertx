@@ -1,7 +1,7 @@
 package com.kotlinorm.example.vertx
 
 import com.kotlinorm.Kronos
-import com.kotlinorm.beans.config.LineHumpNamingStrategy
+import com.kotlinorm.beans.config.Naming
 import com.kotlinorm.example.vertx.pojos.User
 import com.kotlinorm.wrappers.KronosJdbcWrapper
 import com.squareup.moshi.Moshi
@@ -21,8 +21,8 @@ class MainVerticle : AbstractVerticle() {
   override fun start(startPromise: Promise<Void>) {
     Kronos.apply {
       dataSource = { KronosJdbcWrapper(ds) }
-      fieldNamingStrategy = LineHumpNamingStrategy()
-      tableNamingStrategy = LineHumpNamingStrategy()
+      naming.column = Naming.LINE_HUMP
+      naming.table = Naming.LINE_HUMP
     }
     vertx
       .createHttpServer()
