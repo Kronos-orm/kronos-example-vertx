@@ -3,11 +3,11 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent.*
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-  kotlin ("jvm") version "2.4.21"
+  kotlin ("jvm") version "2.5.0"
   application
   id("com.github.johnrengelman.shadow") version "8.1.1"
-  kotlin("plugin.serialization") version "2.4.21"
-  id("com.kotlinorm.kronos-gradle-plugin") version "0.4.0"
+  kotlin("plugin.serialization") version "2.5.0"
+  id("com.kotlinorm.kronos-gradle-plugin") version "0.5.0"
 }
 
 group = "com.kotlinorm.example.vertx"
@@ -33,15 +33,14 @@ application {
 
 dependencies {
   implementation("com.squareup.moshi:moshi:1.15.1")
-  implementation("org.apache.commons:commons-dbcp2:2.12.0")
   implementation("com.mysql:mysql-connector-j:8.4.0")
   implementation("org.apache.commons:commons-dbcp2:2.12.0")
   implementation(platform("io.vertx:vertx-stack-depchain:$vertxVersion"))
   implementation("io.vertx:vertx-lang-kotlin")
   implementation("io.netty:netty-resolver-dns-native-macos")
   implementation(kotlin("stdlib-jdk8"))
-  implementation("com.kotlinorm:kronos-core:0.4.0")
-  implementation("com.kotlinorm:kronos-jdbc-wrapper:0.4.0")
+  implementation("com.kotlinorm:kronos-core:0.5.0")
+  implementation("com.kotlinorm:kronos-jdbc-wrapper:0.5.0")
   testImplementation("io.vertx:vertx-junit5")
   testImplementation("org.junit.jupiter:junit-jupiter:$junitJupiterVersion")
 }

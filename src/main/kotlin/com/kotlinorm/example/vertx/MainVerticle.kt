@@ -1,7 +1,7 @@
 package com.kotlinorm.example.vertx
 
 import com.kotlinorm.Kronos
-import com.kotlinorm.beans.config.LineHumpNamingStrategy
+import com.kotlinorm.beans.config.Naming
 import com.kotlinorm.example.vertx.pojos.User
 import com.kotlinorm.wrappers.KronosJdbcWrapper
 import com.squareup.moshi.Moshi
@@ -12,17 +12,18 @@ import org.apache.commons.dbcp2.BasicDataSource
 
 class MainVerticle : AbstractVerticle() {
   private val ds = BasicDataSource().apply {
-    url = "jdbc:mysql://localhost:3306/kotlinorm"
-    username = "root"
-    password = "**********"
+    url = System.getenv("MYSQL_JDBC_URL") ?: "jdbc:mysql://localhost:3306/kotlinorm"
+    username = System.getenv("MYSQL_USERNAME") ?: "root"
+    password = System.getenv("MYSQL_PASSWORD").orEmpty()
   }
+  private val wrapper by lazy { KronosJdbcWrapper(ds) }
 
   @OptIn(ExperimentalStdlibApi::class)
   override fun start(startPromise: Promise<Void>) {
     Kronos.apply {
-      dataSource = { KronosJdbcWrapper(ds) }
-      fieldNamingStrategy = LineHumpNamingStrategy()
-      tableNamingStrategy = LineHumpNamingStrategy()
+      dataSource = { wrapper }
+      naming.column = Naming.LINE_HUMP
+      naming.table = Naming.LINE_HUMP
     }
     vertx
       .createHttpServer()
@@ -56,5 +57,9 @@ class MainVerticle : AbstractVerticle() {
           startPromise.fail(http.cause());
         }
       }
+  }
+
+  override fun stop() {
+    ds.close()
   }
 }
